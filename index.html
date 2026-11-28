@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Nasser · Automation &amp; Control</title>
+<meta name="description" content="Mahmoud Nasser — Electrical Engineering student (Automation & Control) at GIU, Bachelor thesis at RWTH Aachen University. Projects in PLC automation, robotics, embedded systems and energy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, warm — a young engineer's working portfolio.
+   IDEA: an electrical single-line diagram; the page is a switchboard and each skill area is a feeder.
+   PICTURE: a live one-line schematic across the hero with Mahmoud as the node on the busbar.
+   COLOUR and TYPE: IEC wiring colours — neutral blue fields, copper (L1 brown) support, earth yellow-green accent; Archivo + IBM Plex Sans.
+   LAYOUT: blue hero band, white sections, cards on a grid; stacked single column under 600px. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c1015);--bg2:light-dark(#f3f5f8,#121821);--ink:light-dark(#13161b,#e8ecf2);--mut:light-dark(#545c68,#9aa4b2);
+ --line:light-dark(#dde2e9,#243040);--blue:light-dark(#1647d6,#3f6ff0);--blueD:light-dark(#0e2f94,#16295f);--cu:light-dark(#a8541d,#e08a4f);
+ --earth:#c8d400;--card:light-dark(#ffffff,#141b25);--shadow:light-dark(0 1px 2px #0b1a3d14,0 8px 28px #0b1a3d12,0 1px 2px #0006,0 8px 28px #0007)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--mut);max-width:62ch;margin-top:12px;font-size:17px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--blueD) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px Archivo,sans-serif;text-decoration:none}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--earth);color:#14200a;font-size:15px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;opacity:.88}
+.links a:hover,.links a:focus-visible{background:#ffffff1f;opacity:1}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--blueD),var(--blue));color:#fff;padding:clamp(36px,5vw,72px) max(5vw,18px) 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hero .wrap{position:relative}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hello{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff33;padding:6px 12px;border-radius:99px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--earth);box-shadow:0 0 0 4px #c8d40033}
+.hero h1{font-size:clamp(46px,8vw,96px);font-weight:800;letter-spacing:-.025em;margin:18px 0 12px;line-height:.98}
+.role{font-size:clamp(18px,2vw,22px);font-weight:500;opacity:.95}
+.intro{opacity:.86;max-width:56ch;margin-top:14px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--earth);color:#141c05}
+.btn.gh{border-color:#ffffff55;color:#fff;background:transparent}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,.chip:focus-visible,.card button:focus-visible{outline:3px solid var(--earth);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#ffffff14;border:1px solid #ffffff2b;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.stat svg.i{width:26px;height:26px;color:var(--earth)}
+.stat b{display:block;font:800 24px Archivo,sans-serif;line-height:1.1}
+.stat span{font-size:13.5px;opacity:.85;line-height:1.3;display:block}
+.schem{margin-top:clamp(24px,4vw,44px);position:relative;height:clamp(250px,30vw,340px)}
+.schem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow{stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.portrait{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;box-shadow:var(--shadow);background:var(--bg2)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14px;backdrop-filter:blur(6px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.fact{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fact .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);flex:none}
+.fact b{display:block;font-size:15px}.fact span{font-size:14px;color:var(--mut);line-height:1.4;display:block}
+/* thesis */
+.thesis{background:var(--blueD);color:#fff}
+.thesis .lead{color:#ffffffcc}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:99px;background:#ffffff1a;margin-bottom:16px}
+.tpoints{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.tpoints li{display:flex;gap:12px;align-items:flex-start}
+.tpoints svg.i{color:var(--earth);margin-top:3px}
+.pipe{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:12px 14px;position:relative}
+.step .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#ffffff1c;color:var(--earth)}
+.step .ic svg.i{width:24px;height:24px}
+.step b{display:block}.step span{font-size:14px;opacity:.8;line-height:1.35;display:block}
+.step:not(:last-child)::after{content:"";position:absolute;left:37px;bottom:-11px;width:2px;height:10px;background:var(--earth)}
+.risk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.risk div{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.risk .fp{background:#e08a4f2e;border:1px solid #e08a4f66}.risk .fn{background:#c8d40024;border:1px solid #c8d40066}
+/* projects */
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chip svg.i{width:17px;height:17px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.thumb{aspect-ratio:16/10;background:light-dark(#eef2f8,#0f1620);position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb img.contain{object-fit:contain;background:#fff;padding:8px}
+.thumb svg.art{width:100%;height:100%}
+.badge{position:absolute;top:12px;left:12px;display:inline-flex;gap:6px;align-items:center;background:var(--card);color:var(--ink);border-radius:99px;padding:5px 10px;font-size:13px;font-weight:600;box-shadow:0 2px 8px #0002}
+.badge svg.i{width:15px;height:15px;color:var(--blue)}
+.cbody{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
+.meta span{display:inline-flex;gap:5px;align-items:center}.meta svg.i{width:15px;height:15px}
+.cbody p{font-size:15.5px;color:var(--mut)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tools span{font-size:13px;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--cu) 12%,transparent);color:var(--cu);font-weight:500}
+.card button{margin-top:6px;align-self:flex-start;display:inline-flex;gap:6px;align-items:center;background:none;border:0;color:var(--blue);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.more{margin-top:28px;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;display:flex;gap:14px;align-items:flex-start;color:var(--mut);font-size:15px}
+/* dialog */
+dialog{border:0;padding:0;border-radius:20px;width:min(860px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0007}
+dialog::backdrop{background:#081430b3;backdrop-filter:blur(3px)}
+.dl{display:flex;flex-direction:column;max-height:90vh}
+.dhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead .x{background:var(--bg2);border:0;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.dbody{overflow:auto;padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px}.dbody>*{flex:none}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal figure{margin:0;flex:0 0 min(78%,420px);scroll-snap-align:start}
+.gal img{width:100%;height:240px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.gal figcaption{font-size:13.5px;color:var(--mut);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:800 24px Archivo,sans-serif;color:var(--blue)}.kpi span{font-size:13.5px;color:var(--mut);line-height:1.35;display:block}
+.dbody ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.dbody h4{margin:0 0 6px;font:700 16px Archivo,sans-serif}
+.mine{border-left:4px solid var(--earth);background:color-mix(in srgb,var(--earth) 10%,transparent);padding:12px 14px;border-radius:0 12px 12px 0}
+/* timeline */
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px}
+.tl h3{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.tl h3 svg.i{color:var(--blue);width:24px;height:24px}
+.ev{position:relative;padding:0 0 22px 30px;border-left:2px solid var(--line);margin-left:9px}
+.ev:last-child{padding-bottom:0}
+.ev::before{content:"";position:absolute;left:-9px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--blue)}
+.ev.now::before{background:var(--earth);border-color:var(--earth);box-shadow:0 0 0 5px #c8d40040}
+.ev time{font-size:13.5px;color:var(--cu);font-weight:600;white-space:nowrap}
+.ev b{display:block;font-size:17px;margin-top:2px}.ev em{font-style:normal;color:var(--mut);font-size:15px;display:block}
+.ev p{font-size:15px;color:var(--mut);margin-top:6px}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sbox h3{display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:12px}
+.sbox h3 .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--blue);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills span{font-size:14px;padding:4px 10px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
+.lang{display:grid;gap:12px;margin-top:4px}
+.lang div{display:grid;grid-template-columns:80px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14.5px}
+.bar{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cu));border-radius:9px}
+.lang small{color:var(--mut);text-align:right;white-space:nowrap}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.aw{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--cu) 14%,var(--card)),var(--card));border:1px solid var(--line)}
+.aw .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--cu);color:#fff;flex:none}
+.aw b{display:block}.aw span{font-size:14px;color:var(--mut)}
+/* contact */
+.contact{background:linear-gradient(135deg,var(--blueD),var(--blue));color:#fff;text-align:center}
+.contact .lead{color:#ffffffcc;margin-inline:auto}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px;text-align:left}
+.cbox{display:flex;gap:12px;align-items:center;padding:16px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2b;text-decoration:none;min-height:72px}
+.cbox:hover{background:#ffffff22}
+.cbox .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--earth);color:#141c05;flex:none}
+.cbox b{display:block;font-size:14px;opacity:.8;font-weight:500}.cbox span{font-weight:600;overflow-wrap:anywhere}
+.copy{margin-top:22px;background:#ffffff1f;color:#fff;border:1px solid #ffffff44}
+footer{padding:22px max(5vw,18px);font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+@media(max-width:900px){.htop,.about,.tgrid,.tl{grid-template-columns:minmax(0,1fr)}.links a{padding:8px 9px}}
+@media(max-width:600px){.links{display:none}.facts{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stat{padding:12px}.stat b{font-size:20px}.portrait{max-width:420px}.risk{grid-template-columns:1fr}.schem{height:230px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+ <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C5.7 1.3 4.6 1.6 4.6 1.6a4.7 4.7 0 0 0-.1 3.6A5 5 0 0 0 3 8.8c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.3V21"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+ <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+ <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M2 13v2M22 13v2"/><circle cx="12" cy="3.5" r="1"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+ <symbol id="i-plc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h4M7 16h4M15 8v.01M15 12v.01M15 16v.01M18 8v.01M18 12v.01M18 16v.01"/></symbol>
+ <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.3 15.8M13.2 7.2l4.5 8.6M7.5 18h9"/></symbol>
+ <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.4"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-3"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8Z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M12 2v6M7 8h10M9 8l-3 14M15 8l3 14M7.5 15h9M5 22h14"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+ <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+ <symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="1"/><path d="M7 21l3-6M17 21l-3-6M7 8h6M7 11h10"/></symbol>
+ <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+</svg>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top"><b>MN</b>Mahmoud Nasser</a>
+  <div class="links">
+   <a href="#about">About</a><a href="#thesis">Thesis</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="htop">
+   <div>
+    <span class="hello"><i class="dot"></i>Bachelor thesis at RWTH Aachen University</span>
+    <h1>Mahmoud Nasser</h1>
+    <p class="role">Electrical Engineering · Automation &amp; Control</p>
+    <p class="intro">I connect the field level to the control room: PLC logic and industrial protocols, embedded controllers and state estimation for robots and power grids. Ranked 2nd in my major at the German International University and now researching low-voltage grid planning at RWTH Aachen.</p>
+    <div class="ctas">
+     <a class="btn pri" href="#projects"><svg class="i"><use href="#i-layers"/></svg>See my projects</a>
+     <a class="btn gh" href="#contact"><svg class="i"><use href="#i-mail"/></svg>Get in touch</a>
+    </div>
+   </div>
+   <div class="stats" aria-label="Highlights">
+    <div class="stat"><svg class="i"><use href="#i-trophy"/></svg><div><b>2nd</b><span>ranked in my major</span></div></div>
+    <div class="stat"><svg class="i"><use href="#i-gauge"/></svg><div><b>1.0</b><span>GPA (German scale)</span></div></div>
+    <div class="stat"><svg class="i"><use href="#i-award"/></svg><div><b>DAAD</b><span>funded scholarship</span></div></div>
+    <div class="stat"><svg class="i"><use href="#i-layers"/></svg><div><b>8+</b><span>hands-on engineering projects</span></div></div>
+   </div>
+  </div>
+  <div class="schem" aria-label="Single-line diagram: Mahmoud as the node linking automation, robotics, embedded systems and energy">
+   <svg id="sld" role="img"></svg>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <figure class="portrait" style="margin:0">
+   <img src="img/me.jpg" alt="Portrait of Mahmoud Nasser">
+   <figcaption><svg class="i" style="color:var(--blue)"><use href="#i-pin"/></svg>North Rhine-Westphalia, Germany</figcaption>
+  </figure>
+  <div>
+   <h2>Engineer for systems that have to run reliably</h2>
+   <p class="lead">I study Electrical Engineering with a major in Automation and Control at the German International University (GIU) in Cairo, and I'm writing my Bachelor thesis at the IAEW institute of RWTH Aachen University on how measurement and state-estimation errors affect the cost of expanding low-voltage grids.</p>
+   <p class="lead">My projects run from interlocking and protection logic for medium-voltage switchgear in CODESYS, to Kalman-filter localization for a self-balancing robot, to machine-learning digital twins for solar plants. I like problems where the math, the hardware and the plant have to agree. I also spent three semesters as a junior teaching assistant for C++, which taught me to explain things one clear step at a time.</p>
+   <div class="facts">
+    <div class="fact"><span class="ic"><svg class="i"><use href="#i-plc"/></svg></span><div><b>Industrial automation</b><span>CODESYS, TIA Portal, Modbus, Profinet, IEC 61850</span></div></div>
+    <div class="fact"><span class="ic"><svg class="i"><use href="#i-wave"/></svg></span><div><b>Control &amp; estimation</b><span>Digital PID, Kalman filtering, state estimation</span></div></div>
+    <div class="fact"><span class="ic"><svg class="i"><use href="#i-cpu"/></svg></span><div><b>Embedded systems</b><span>ESP32, ATmega32, FreeRTOS, Embedded C</span></div></div>
+    <div class="fact"><span class="ic"><svg class="i"><use href="#i-sun"/></svg></span><div><b>Energy systems</b><span>LV grid planning, PV design, PVsyst, Python ML</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band thesis" id="thesis">
+ <div class="wrap tgrid">
+  <div>
+   <span class="tag"><svg class="i"><use href="#i-cap"/></svg>Bachelor thesis · Institute IAEW, RWTH Aachen · since Oct 2026</span>
+   <h2>Cost impact of state-estimation-based congestion detection in low-voltage grid expansion planning</h2>
+   <p class="lead">Grid operators increasingly decide where to reinforce the low-voltage grid based on measured and estimated grid states instead of a full model. If congestion is detected wrongly, the grid is over- or under-expanded. My thesis puts a price on that.</p>
+   <ul class="tpoints">
+    <li><svg class="i"><use href="#i-check"/></svg><span>Compare reference load-flow results with estimated grid states on LV test grids in Python.</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Quantify how false positives and false negatives in congestion detection change reinforcement decisions.</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Weigh the cost of extra sensors against the cost of grid reinforcement.</span></li>
+   </ul>
+  </div>
+  <div class="pipe" aria-label="Thesis method">
+   <div class="step"><span class="ic"><svg class="i"><use href="#i-gauge"/></svg></span><div><b>Measurements</b><span>Smart meters and grid sensors at selected nodes</span></div></div>
+   <div class="step"><span class="ic"><svg class="i"><use href="#i-wave"/></svg></span><div><b>State estimation</b><span>Estimated voltages and loadings vs. reference load flow</span></div></div>
+   <div class="step"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><div><b>Congestion detection</b><span>Which lines and transformers look overloaded?</span></div></div>
+   <div class="step"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span><div><b>Expansion planning</b><span>Reinforcement measures chosen from the detected state</span></div></div>
+   <div class="step"><span class="ic"><svg class="i"><use href="#i-coin"/></svg></span><div><b>Cost impact</b><span>Sensor cost vs. reinforcement cost for the operator</span></div></div>
+   <div class="risk"><div class="fp"><b>False positive</b><br>Congestion flagged that isn't there → over-expansion</div><div class="fn"><b>False negative</b><br>Real congestion missed → under-expansion</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="projects">
+ <div class="wrap">
+  <div class="phead">
+   <div><h2>Projects</h2><p class="lead">University and training projects, most of them built in teams. Each card says what the team built and what my own part was. Open a card for details, figures and results.</p></div>
+  </div>
+  <div class="chips" role="group" aria-label="Filter projects" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><svg class="i" style="color:var(--cu);margin-top:2px"><use href="#i-layers"/></svg><span>Also built in coursework: a zero-crossing detection circuit for a controlled full-wave rectifier (Power Electronics I) and the design of a utility-scale grid-connected PV plant (Modelling and Control of Renewable Energy Systems).</span></div>
+ </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dtitle"><div class="dl" id="dlbody"></div></dialog>
+
+<section class="band alt" id="journey">
+ <div class="wrap">
+  <h2>Journey</h2>
+  <p class="lead">Education, research and teaching, newest first.</p>
+  <div class="tl">
+   <div>
+    <h3><svg class="i"><use href="#i-cap"/></svg>Education &amp; research</h3>
+    <div class="ev now"><time>Oct 2026 – present</time><b>Bachelor thesis, Institute IAEW</b><em>RWTH Aachen University · Aachen, Germany</em><p>Cost impact of state-estimation-based congestion detection in low-voltage grid expansion planning.</p></div>
+    <div class="ev"><time>Jul – Aug 2026</time><b>Industrial Automation Diploma</b><em>Edges Academy</em><p>PLC programming in CODESYS, industrial protocols, sensors and component selection; hands-on with WAGO PLCs.</p></div>
+    <div class="ev"><time>Oct 2023 – Jul 2027 (expected)</time><b>B.Sc. Electrical Engineering, Automation &amp; Control</b><em>German International University (GIU) · Cairo, Egypt</em><p>GPA 1.0 on the German scale, ranked 2nd in my major. DAAD-funded scholarship for GIU top-ranked students.</p></div>
+   </div>
+   <div>
+    <h3><svg class="i"><use href="#i-teach"/></svg>Work experience</h3>
+    <div class="ev"><time>Sep 2024 – Jan 2026</time><b>Junior Teaching Assistant, Computer Science 1 (C++)</b><em>German International University · Cairo, Egypt</em><p>Led C++ lab sessions for first-year students, explaining core topics step by step so they could solve lab tasks on their own. Gave one-on-one support to students who were falling behind, improving their understanding and assignment results.</p></div>
+    <h3 style="margin-top:26px"><svg class="i"><use href="#i-award"/></svg>Achievements</h3>
+    <div class="awards" style="margin-top:0">
+     <div class="aw"><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>Academic Excellence Award 2025</b><span>Selected for summer courses in Germany</span></div></div>
+     <div class="aw"><span class="ic"><svg class="i"><use href="#i-award"/></svg></span><div><b>DAAD-funded scholarship</b><span>For GIU's top-ranked students</span></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>Skills &amp; tools</h2>
+  <p class="lead">What I've used in projects, labs and training.</p>
+  <div class="sk">
+   <div class="sbox"><h3><span class="ic"><svg class="i"><use href="#i-plc"/></svg></span>Automation &amp; PLC</h3><div class="pills"><span>CODESYS (LD, FBD, ST)</span><span>Siemens TIA Portal</span><span>WAGO PLCs</span><span>Timers &amp; counters</span><span>Interlocking logic</span><span>Digital / analog I/O</span><span>Sensors</span><span>System architecture &amp; BOM</span></div></div>
+   <div class="sbox"><h3><span class="ic"><svg class="i"><use href="#i-net"/></svg></span>Communication</h3><div class="pills"><span>Modbus RTU</span><span>Modbus TCP/IP</span><span>RS-232</span><span>RS-485</span><span>Profinet</span><span>IEC 61850</span><span>DNP3</span><span>ESP-NOW</span></div></div>
+   <div class="sbox"><h3><span class="ic"><svg class="i"><use href="#i-code"/></svg></span>Programming</h3><div class="pills"><span>C++</span><span>Embedded C</span><span>Python</span><span>MATLAB / Simulink</span><span>FreeRTOS</span><span>Arduino / ESP32</span></div></div>
+   <div class="sbox"><h3><span class="ic"><svg class="i"><use href="#i-tool"/></svg></span>Engineering tools</h3><div class="pills"><span>PVsyst</span><span>Ansys Electronics Desktop</span><span>Proteus</span><span>Microchip Studio</span><span>LTspice</span><span>ModScan / ModSim</span><span>LaTeX</span><span>MS Office</span></div></div>
+   <div class="sbox"><h3><span class="ic"><svg class="i"><use href="#i-users"/></svg></span>Working style</h3><div class="pills"><span>Analytical problem-solving</span><span>Taking initiative</span><span>Clear communication &amp; teaching</span><span>Teamwork</span><span>Time management</span><span>Calm under pressure</span><span>Reliability</span></div></div>
+   <div class="sbox"><h3><span class="ic"><svg class="i"><use href="#i-lang"/></svg></span>Languages</h3>
+    <div class="lang">
+     <div><span>Arabic</span><span class="bar"><i style="width:100%"></i></span><small>Native</small></div>
+     <div><span>English</span><span class="bar"><i style="width:88%"></i></span><small>Fluent</small></div>
+     <div><span>German</span><span class="bar"><i style="width:30%"></i></span><small>Elementary</small></div>
+     <div><span>French</span><span class="bar"><i style="width:25%"></i></span><small>Elementary</small></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Let's work together</h2>
+  <p class="lead">Open to internships, working-student roles and projects in industrial automation and energy systems.</p>
+  <div class="cgrid">
+   <a class="cbox" href="mailto:imahmoudnasser7@gmail.com"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><div><b>Email</b><span>imahmoudnasser7@gmail.com</span></div></a>
+   <a class="cbox" href="https://www.linkedin.com/in/mahmoud-nasser-a91297300/" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-in"/></svg></span><div><b>LinkedIn</b><span>mahmoud-nasser-a91297300</span></div></a>
+   <a class="cbox" href="https://github.com/inasser7" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-gh"/></svg></span><div><b>GitHub</b><span>github.com/inasser7</span></div></a>
+   <a class="cbox" href="tel:+4915233890799"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><div><b>Phone</b><span>+49 152 33890799</span></div></a>
+  </div>
+  <button class="btn copy" id="copy"><svg class="i"><use href="#i-mail"/></svg><span>Copy email address</span></button>
+ </div>
+</section>
+<footer><span>© 2026 Mahmoud Nasser</span><span>Electrical Engineering · Automation &amp; Control</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+
+/* ---------- hero single-line diagram ---------- */
+const sld=$('#sld');
+const feeders=[
+ {k:'automation',t:'Automation',s:'PLC · Modbus',i:'plc'},
+ {k:'robotics',t:'Robotics',s:'EKF · control',i:'bot'},
+ {k:'embedded',t:'Embedded',s:'ESP32 · RTOS',i:'cpu'},
+ {k:'energy',t:'Energy',s:'Grids · PV · ML',i:'sun'}];
+const drawSLD=()=>{
+ const W=sld.clientWidth,H=sld.clientHeight,narrow=W<560;
+ const busY=H*0.34,cx=W/2,r=Math.min(H*0.2,64);
+ const n=feeders.length,pad=narrow?W*0.12:W*0.1,gap=(W-2*pad)/(n-1);
+ let g='';
+ // incoming supply + transformer
+ g+=`<line x1="${cx}" y1="0" x2="${cx}" y2="${busY-r-6}" stroke="#ffffff66" stroke-width="2"/>`;
+ // busbar
+ g+=`<line x1="${pad-20}" y1="${busY}" x2="${W-pad+20}" y2="${busY}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+ g+=`<line class="flow" x1="${pad-20}" y1="${busY}" x2="${W-pad+20}" y2="${busY}" stroke="#c8d400" stroke-width="3"/>`;
+ feeders.forEach((f,i)=>{
+  const x=pad+i*gap,y2=H-(narrow?66:46),bk=busY+(y2-busY)*0.38;
+  g+=`<line x1="${x}" y1="${busY}" x2="${x}" y2="${y2-26}" stroke="#ffffffaa" stroke-width="2"/>`;
+  g+=`<line class="flow" x1="${x}" y1="${busY}" x2="${x}" y2="${y2-26}" stroke="#c8d400" stroke-width="2"/>`;
+  // breaker (square)
+  g+=`<rect x="${x-9}" y="${bk-9}" width="18" height="18" fill="#0e2f94" stroke="#fff" stroke-width="2"/>`;
+  // load node
+  g+=`<a href="#projects" data-f="${f.k}" style="cursor:pointer"><circle cx="${x}" cy="${y2}" r="26" fill="#fff"/><svg x="${x-13}" y="${y2-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1647d6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${f.i}"/></svg>`;
+  g+=`<text x="${x+(narrow?0:34)}" y="${narrow?y2+44:y2-3}" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="${narrow?13:16}" text-anchor="${narrow?'middle':'start'}">${f.t}</text>`;
+  if(!narrow)g+=`<text x="${x+34}" y="${y2+16}" fill="#ffffffb3" font-size="13" font-family="IBM Plex Sans, Arial, sans-serif">${f.s}</text>`;
+  g+=`</a>`;
+ });
+ // photo node on busbar
+ g+=`<defs><clipPath id="cp"><circle cx="${cx}" cy="${busY}" r="${r}"/></clipPath></defs>`;
+ g+=`<circle cx="${cx}" cy="${busY}" r="${r+7}" fill="#c8d400"/><image href="img/me.jpg" x="${cx-r}" y="${busY-r}" width="${2*r}" height="${2*r}" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"/>`;
+ if(!narrow){g+=`<text x="${cx+r+16}" y="${busY-22}" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="15">Main busbar</text><text x="${cx+r+16}" y="${busY-40}" fill="#ffffffa0" font-size="13" font-family="IBM Plex Sans, Arial, sans-serif">one engineer, four feeders</text>`;}
+ sld.innerHTML=g;
+ sld.querySelectorAll('a[data-f]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.f)));
+};
+const sldRO=new ResizeObserver(drawSLD);sldRO.observe(sld);
+
+/* ---------- custom artwork for projects without photos ---------- */
+const art={
+ substation:`<svg class="art" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0e2f94"/><g stroke="#fff" stroke-width="2.5" fill="none"><line x1="30" y1="50" x2="290" y2="50" stroke-width="5"/>${[70,160,250].map(x=>`<line x1="${x}" y1="50" x2="${x}" y2="150"/><rect x="${x-10}" y="78" width="20" height="20" fill="${x==160?'#c8d400':'#0e2f94'}"/><path d="M${x-12} 150h24l-12 16z" fill="#ffffff22"/>`).join('')}</g><rect x="214" y="118" width="86" height="56" rx="6" fill="#fff"/><text x="257" y="141" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" fill="#0e2f94">PLC</text><text x="257" y="160" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="11" fill="#a8541d">Modbus RTU · 22</text><text x="30" y="36" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="13" fill="#c8d400">MV busbar</text><text x="172" y="93" font-family="IBM Plex Sans, Arial, sans-serif" font-size="11" fill="#fff">trip</text></svg>`,
+ wsn:`<svg class="art" viewBox="0 0 320 200"><rect width="320" height="200" fill="#13161b"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${80+c*40}" y="${20+r*40}" width="40" height="40" fill="${(r+c)%2?'#2a3140':'#e8ecf2'}"/>`).join('')).join('')}<rect x="164" y="64" width="32" height="32" fill="#e08a4f"/><text x="180" y="86" text-anchor="middle" fill="#fff" font-weight="800" font-family="Archivo, Arial, sans-serif">X</text><circle cx="100" cy="160" r="12" fill="#3f6ff0"/><circle cx="220" cy="160" r="12" fill="#c8d400"/><text x="100" y="164" text-anchor="middle" font-size="11" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="700">R1</text><text x="220" y="164" text-anchor="middle" font-size="11" fill="#13161b" font-family="Archivo, Arial, sans-serif" font-weight="700">R2</text><circle cx="290" cy="40" r="14" fill="#fff"/><text x="290" y="44" text-anchor="middle" font-size="10" fill="#13161b" font-family="Archivo, Arial, sans-serif" font-weight="700">BS</text><g stroke="#c8d400" stroke-width="1.6" fill="none" stroke-dasharray="4 5"><path d="M112 160h96"/><path d="M228 150 282 52"/><path d="M106 148 280 48"/></g></svg>`,
+ rtos:`<svg class="art" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0c1015"/>${['Capture','Invert','Gray','Blur','Edge'].map((t,i)=>`<rect x="${14+i*60}" y="78" width="52" height="44" rx="8" fill="${i==0?'#c8d400':'#1647d6'}"/><text x="${40+i*60}" y="104" text-anchor="middle" font-size="11" font-family="Archivo, Arial, sans-serif" font-weight="700" fill="${i==0?'#13161b':'#fff'}">${t}</text>${i<4?`<path d="M${66+i*60} 100h8" stroke="#e08a4f" stroke-width="2"/>`:''}`).join('')}<text x="160" y="46" text-anchor="middle" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="16">FreeRTOS pipeline</text><text x="160" y="156" text-anchor="middle" fill="#9aa4b2" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12">budget 100 ms · dynamic priorities</text></svg>`,
+ maze:`<svg class="art" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f5f8"/><g stroke="#13161b" stroke-width="5" fill="none" stroke-linecap="square"><path d="M40 30h240v140H40z"/><path d="M90 30v90M140 80v90M190 30v60M190 130v40M240 80v50M90 120h50M190 90h50"/></g>${[[90,140],[140,60],[190,110],[240,150],[115,120],[215,90]].map(([x,y])=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="#e3120b"/>`).join('')}<circle cx="62" cy="150" r="8" fill="#1647d6"/><text x="262" y="56" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="12" fill="#a8541d">END</text><rect x="196" y="176" width="90" height="18" rx="3" fill="#0e2f94"/><text x="241" y="189" text-anchor="middle" font-size="10" fill="#c8d400" font-family="IBM Plex Sans, Arial, sans-serif">Doors open: 3/6</text></svg>`
+};
+
+/* ---------- projects ---------- */
+const cats={all:['All','layers'],automation:['Automation','plc'],robotics:['Robotics & control','bot'],embedded:['Embedded','cpu'],energy:['Energy & ML','sun'],electronics:['Electronics','zap']};
+const P=[
+ {id:'biped',cat:['robotics','embedded'],title:'Autonomous bipedal wheeled robot: localization',img:'biped-render.jpg',contain:1,badge:['bot','Robotics'],when:'Jun 2026',team:'12-person team',
+  sum:'A two-wheeled bipedal robot that balances like an inverted pendulum while navigating on its own. I built the localization: Extended Kalman Filters fusing IMU and wheel-encoder data.',
+  tools:['Extended Kalman Filter','Sensor fusion','STM32 / ESP32','MATLAB'],
+  mine:'My part was localization. I designed a quaternion-based attitude EKF that tracks gyroscope bias and runs inside the 5 ms (200 Hz) balancing loop, plus a second planar-odometry EKF that fuses encoder data with the IMU yaw to stop heading drift. A live MATLAB dashboard over Bluetooth let us tune the Q and R matrices in real time. I co-authored the IEEE-format paper "Dynamic Wheeled Stability Analysis and Real-Time Localization of a Bipedal Robot".',
+  kpis:[['5 ms','attitude EKF update, within the 200 Hz control loop'],['0.1 rad','tilt disturbance rejected within 4 s by the team\'s LQR'],['315 KB','static memory for the embedded Hybrid A* planner'],['2 EKFs','attitude + planar odometry']],
+  pts:['Robot modelled as a Wheeled Inverted Pendulum and stabilised with an LQR controller.','Distributed architecture: STM32H750 runs balance and planning; an ESP32-S3 vision node fuses LiDAR (LD06) and ultrasonic data.','Raw encoder odometry drifted badly on wheel slip; the fused EKF output held the trajectory against ground truth.','Supervised by Dr. Lobna Tarek, German International University.'],
+  gal:[['biped-render.jpg','CAD render of the robot'],['biped-build.jpg','Assembled chassis and electronics'],['biped-exploded.jpg','Exploded view of the body'],['pcb.jpg','Custom vision-node board'],['astar.jpg','Replanning around a dynamic obstacle'],['fusion.jpg','Two-stage Kalman fusion of LiDAR and ultrasonic distance']]},
+ {id:'sub',cat:['automation'],title:'Substation automation for MV switchgear',art:'substation',badge:['plc','Automation'],when:'',team:'',
+  sum:'System architecture, bill of materials and PLC logic for a medium-voltage switchgear technical offer, with protection trips and Modbus monitoring.',
+  tools:['CODESYS','Modbus RTU','ModScan / ModSim','BOM design'],
+  mine:'I designed the system architecture and the Bill of Materials for the switchgear in a technical offer, then programmed the control logic in CODESYS and verified it end to end with simulated Modbus devices.',
+  kpis:[['22','Modbus RTU signals read and handled'],['4','protection trips: over-voltage, over-current, over-temperature, frequency']],
+  pts:['Breaker interlocking so no unsafe switching sequence is possible.','Alarm handling and protection trips for over-voltage, over-current, over-temperature and frequency.','Full logic tested with ModSim (slave simulation) and ModScan (master scanning).']},
+ {id:'solar',cat:['energy'],title:'Digital twin for solar forecasting & fault detection',img:'solar-forecast.jpg',contain:1,badge:['sun','Energy & ML'],when:'Spring 2026',team:'Team project (Introduction to AI)',
+  sum:'Replicated a published ML study on residential solar power, then built a PVsyst-based digital twin that forecasts output and flags faults from weather data.',
+  tools:['Python','scikit-learn','Random Forest','KNN','PVsyst'],
+  mine:'We reviewed five recent papers on digital twins and ML for fault detection (PV converters, induction-motor bearings, residential solar, robot motors), picked one to replicate and extended it with a physics-based PVsyst twin.',
+  kpis:[['0.963','R² of our Random Forest forecast (paper: 0.95)'],['93%','fault-detection accuracy of the KNN digital twin'],['40%','simulated power drop used for fault injection']],
+  pts:['Cleaned and merged hourly weather and generation data; checked for missing values; scaled with Min-Max.','Computed irradiance from solar time where it was missing, then configured PVsyst with 400 W monocrystalline panels and a 5 kW inverter.','Injected faults by scaling current and power to 60%, labelled them and trained KNN to separate healthy from faulty operation.','Deviation between sensed and predicted power marks soiling or shading faults.'],
+  gal:[['solar-forecast.jpg','Digital twin: actual vs. predicted power'],['solar-confusion.jpg','Confusion matrix of the fault-detection engine']]},
+ {id:'pid',cat:['robotics'],title:'Digital PID control of a ball and beam',img:'ballbeam.jpg',badge:['gauge','Control'],when:'Spring 2026',team:'4-person team',
+  sum:'Modelled, discretised and controlled a ball-and-beam rig with an Arduino-based digital PD controller designed by root locus in the z-plane.',
+  tools:['MATLAB','Simulink','Arduino','Root locus'],
+  mine:'We derived the plant from the ball physics, discretised it with a zero-order hold and placed the closed-loop poles by hand with the angle and magnitude criteria, then verified in Simulink and on hardware.',
+  kpis:[['<5%','overshoot requirement'],['<3 s','settling-time requirement'],['50 ms','sampling time'],['Kp 1.55 · Kd 27.5','designed PD gains']],
+  pts:['Plant K/s² with K = 1.744 from a 2.7 g ping-pong ball on a 0.27 m beam.','Velocity-form PID (PD) with zero offset to a step input.','Desired dominant poles at z = 0.934 ± j0.055 from ζ and ωn.','Built a servo-driven prototype in the lab.'],
+  gal:[['ballbeam.jpg','The ball-and-beam prototype'],['zplane.jpg','Root-locus geometry for the controller zero']]},
+ {id:'wsn',cat:['embedded'],title:'Wireless sensor network for robotic fleet coordination',art:'wsn',badge:['net','Networks'],when:'Dec 2025',team:'6-person team',
+  sum:'Two robots and a base station share an obstacle map in real time over an ESP-NOW mesh, with a live web view of the grid.',
+  tools:['ESP32','ESP-NOW','C++ / Arduino','MPU6050','Web server'],
+  mine:'Each robot reads an ultrasonic sensor, an IR sensor for cell tracking and an MPU6050 IMU for heading, then broadcasts map updates. A hop-count field prevents broadcast storms; the base station runs ESP-NOW and a Wi-Fi access point at the same time to serve the map.',
+  kpis:[['6 bytes','packed message per map update'],['<10 ms','peer-to-peer latency'],['3 nodes','2 robots + 1 base station'],['2 s','web map refresh']],
+  pts:['Mesh-like topology with re-broadcast rules (forward only once, never your own message).','4 × 4 checkerboard arena; IR colour changes count cell moves.','All three test scenarios passed: single-robot detection, bidirectional sharing, full integration.','Supervised by Dr. Yasmine Zaghloul.']},
+ {id:'rtos',cat:['embedded'],title:'Real-time image processing with FreeRTOS',art:'rtos',badge:['cpu','Embedded'],when:'Winter 2025',team:'Course project',repo:'https://github.com/inasser7/Embedded-Image-Processing-RTOS',
+  sum:'An image-processing pipeline (capture, invert, grayscale, blur, edge detection) scheduled as FreeRTOS tasks, with dynamic priorities to meet a time budget.',
+  tools:['FreeRTOS','C / C++','OpenCV','Queues & priorities'],
+  mine:'Milestone 1 built sequential and parallel pipelines with queue-based signalling. Milestone 2 lets the user choose the order of operations and re-orders tasks automatically when a run exceeds the 100 ms budget.',
+  kpis:[['5','pipeline tasks'],['100 ms','execution-time target'],['2','pipeline modes: sequential and parallel']],
+  pts:['Measures every task\'s execution time and reports before/after optimisation.','Swaps task order and adjusts priorities when the budget is exceeded.','Source code and documentation on GitHub.']},
+ {id:'maze',cat:['embedded'],title:'Autonomous maze-solving system',art:'maze',badge:['cpu','Embedded'],when:'Fall 2024',team:'Team project',
+  sum:'A microcontroller-based maze game with six locked doors, question prompts, lockout after three wrong answers, an LCD door counter and temperature monitoring.',
+  tools:['ATmega32','Embedded C','Proteus','Microchip Studio'],
+  mine:'We built the full logic on an ATmega32 with IR and temperature sensors and servo-driven doors, and tested the complete system in simulation.',
+  kpis:[['6','servo-controlled doors'],['3','attempts before lockout']],
+  pts:['Starts only when exactly one player is at the start position.','Live count of opened doors on the LCD; success message at the end door.','Temperature inside the maze monitored by a sensor.']},
+ {id:'analog',cat:['electronics'],title:'Analog electronics: Howland current source & DC power supply',img:'breadboard.jpg',badge:['zap','Electronics'],when:'Winter 2024',team:'5-person team',
+  sum:'Two lab projects: an op-amp Howland voltage-controlled current source, and a fixed 15 V / adjustable 3–30 V regulated DC power supply.',
+  tools:['LTspice','Multisim','Op-amps','LM317 / LM78xx'],
+  mine:'We derived the circuits analytically, simulated them with parameter and DC sweeps, and built and measured them on breadboards in the lab.',
+  kpis:[['3–30 V','adjustable output (LM317)'],['15 V','fixed regulated output'],['0–100 kΩ','load range verified for the current source']],
+  pts:['Howland circuit proven load-independent; replacing the load with a capacitor turned it into an integrator (square in, triangle out).','LM317 output set by a 336 Ω–5.52 kΩ potentiometer; transformer sized to keep the 5 V dropout.'],
+  gal:[['breadboard.jpg','Howland circuit on the breadboard']]}
+];
+let filter='all';
+const chips=$('#chips'),grid=$('#grid');
+chips.innerHTML=Object.entries(cats).map(([k,[t,i]])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${ic(i)}${t}</button>`).join('');
+const render=()=>{
+ grid.innerHTML=P.filter(p=>filter==='all'||p.cat.includes(filter)).map(p=>`<article class="card">
+  <div class="thumb">${p.img?`<img src="img/${p.img}" alt="${p.title}" ${p.contain?' class="contain"':''}>`:art[p.art]}<span class="badge">${ic(p.badge[0])}${p.badge[1]}</span></div>
+  <div class="cbody"><div class="meta">${p.when?`<span>${ic('cal')}${p.when}</span>`:''}${p.team?`<span>${ic('users')}${p.team}</span>`:''}</div>
+  <h3>${p.title}</h3><p>${p.sum}</p>
+  <div class="tools">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div>
+  <button data-id="${p.id}">View details ${ic('arrow')}</button></div></article>`).join('');
+};
+const setFilter=k=>{filter=k;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));render();};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setFilter(b.dataset.k)});
+const dlg=$('#dlg'),body=$('#dlbody');
+grid.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-id]');if(!b)return;
+ const p=P.find(x=>x.id===b.dataset.id);
+ const media=p.gal?`<div class="gal">${p.gal.map(([s,c])=>`<figure><img src="img/${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:`<div class="thumb" style="border-radius:12px;max-height:260px">${art[p.art]}</div>`;
+ body.innerHTML=`<div class="dhead"><div><div class="meta">${p.when?`<span>${ic('cal')}${p.when}</span>`:''}${p.team?`<span>${ic('users')}${p.team}</span>`:''}</div><h3 id="dtitle" style="font-size:24px;margin-top:6px">${p.title}</h3></div><button class="x" aria-label="Close">${ic('x')}</button></div>
+ <div class="dbody">${media}
+ <div class="kpis">${p.kpis.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="mine"><h4>What I did</h4><p>${p.mine}</p></div>
+ <div><h4>Highlights</h4><ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ <div class="tools">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div>
+ ${p.repo?`<a class="btn pri" style="justify-self:start" href="${p.repo}" target="_blank" rel="noopener">${ic('gh')}View code on GitHub</a>`:''}</div>`;
+ body.querySelector('.x').addEventListener('click',()=>dlg.close());
+ dlg.showModal();
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+
+/* ---------- copy email ---------- */
+$('#copy').addEventListener('click',async e=>{
+ const s=e.currentTarget.querySelector('span');
+ try{await navigator.clipboard.writeText('imahmoudnasser7@gmail.com');s.textContent='Copied!';}catch{s.textContent='imahmoudnasser7@gmail.com';}
+ setTimeout(()=>s.textContent='Copy email address',2500);
+});
+}
+</script>
+</body>
+</html>
